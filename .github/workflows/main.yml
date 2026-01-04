@@ -1,0 +1,463 @@
+Site "GanheDinheiroHoje" - Plataforma de Renda Extra Online
+ 
+Abaixo está o código de um site responsivo que apresenta formas legais de ganhar dinheiro online, com opções categorizadas, dicas práticas e um espaço para cadastro em parcerias remuneradas. O design é claro, motivador e focado em conversão.
+ 
+html
+  
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GanheDinheiroHoje - Renda Extra Online Segura</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        :root {
+            --cor-principal: #2ecc71;
+            --cor-secundaria: #27ae60;
+            --cor-escura: #1e272e;
+            --cor-clara: #ecf0f1;
+        }
+
+        /* Cabeçalho */
+        header {
+            background-color: var(--cor-escura);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--cor-principal);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--cor-principal);
+        }
+
+        .menu-mobile {
+            display: none;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Seção Hero */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 5%;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: var(--cor-principal);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 900px;
+        }
+
+        .btn {
+            padding: 1.2rem 2.5rem;
+            background-color: var(--cor-principal);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: var(--cor-secundaria);
+        }
+
+        /* Seção Opções de Renda */
+        .opcoes {
+            padding: 5rem 5%;
+            background-color: var(--cor-clara);
+        }
+
+        .opcoes h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            color: var(--cor-escura);
+            margin-bottom: 3rem;
+        }
+
+        .opcoes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .opcao-card {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .opcao-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .opcao-card i {
+            font-size: 3rem;
+            color: var(--cor-principal);
+            margin-bottom: 1.5rem;
+            display: block;
+            text-align: center;
+        }
+
+        .opcao-card h3 {
+            font-size: 1.5rem;
+            color: var(--cor-escura);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .opcao-card p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-secundario {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--cor-escura);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            display: block;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+
+        .btn-secundario:hover {
+            background-color: #34495e;
+        }
+
+        /* Seção Depoimentos */
+        .depoimentos {
+            padding: 5rem 5%;
+            background-color: white;
+        }
+
+        .depoimentos h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            color: var(--cor-escura);
+            margin-bottom: 3rem;
+        }
+
+        .depoimentos-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .depoimento-card {
+            background-color: var(--cor-clara);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .depoimento-card p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .depoimento-card span {
+            color: var(--cor-principal);
+            font-weight: bold;
+        }
+
+        .depoimento-card i {
+            font-size: 2rem;
+            color: var(--cor-principal);
+            opacity: 0.3;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+
+        /* Seção Cadastro Parceria */
+        .cadastro {
+            background-color: var(--cor-principal);
+            padding: 5rem 5%;
+            text-align: center;
+            color: white;
+        }
+
+        .cadastro h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cadastro p {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        input {
+            padding: 1rem;
+            border-radius: 5px;
+            border: none;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #999;
+        }
+
+        .btn-form {
+            background-color: var(--cor-escura);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .btn-form:hover {
+            background-color: #34495e;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--cor-escura);
+            color: white;
+            padding: 2rem 5%;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        footer a {
+            color: var(--cor-principal);
+            text-decoration: none;
+        }
+
+        .redes-sociais {
+            margin-top: 1rem;
+        }
+
+        .redes-sociais a {
+            font-size: 1.5rem;
+            margin: 0 0.8rem;
+            color: white;
+            transition: color 0.3s;
+        }
+
+        .redes-sociais a:hover {
+            color: var(--cor-principal);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--cor-escura);
+                padding: 1rem 5%;
+                gap: 1rem;
+            }
+
+            nav ul.ativo {
+                display: flex;
+            }
+
+            .menu-mobile {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .opcoes h2, .depoimentos h2, .cadastro h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="logo">Ganhe<span>Dinheiro</span>Hoje</div>
+        <nav>
+            <div class="menu-mobile" id="menu-mobile">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul id="menu">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#opcoes">Opções</a></li>
+                <li><a href="#depoimentos">Depoimentos</a></li>
+                <li><a href="#cadastro">Cadastre-se</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Seção Hero -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Transforme Seu Tempo em <span>Renda Extra</span></h1>
+            <p>Descubra formas legais, práticas e testadas de ganhar dinheiro online, sem precisar de grandes investimentos iniciais.</p>
+            <a href="#opcoes" class="btn">Ver Opções Agora</a>
+        </div>
+    </section>
+
+    <!-- Seção Opções de Renda -->
+    <section class="opcoes" id="opcoes">
+        <h2>Principais Formas de Ganhar</h2>
+        <div class="opcoes-grid">
+            <div class="opcao-card">
+                <i class="fas fa-pencil-alt"></i>
+                <h3>Redação e Tradução</h3>
+                <p>Crie artigos, textos para blogs ou traduza conteúdos em diferentes idiomas. Ideal para quem domina a escrita e tem conhecimento em temas específicos.</p>
+                <a href="#" class="btn-secundario">Saiba Mais</a>
+            </div>
+            <div class="opcao-card">
+                <i class="fas fa-camera"></i>
+                <h3>Conteúdo Digital</h3>
+                <p>Crie vídeos para YouTube, reels para Instagram ou cursos online. Ganhe com anúncios, patrocínios e vendas de produtos próprios.</p>
+                <a href="#" class="btn-secundario">Saiba Mais</a>
+            </div>
+            <div class="opcao-card">
+                <i class="fas fa-shopping-cart"></i>
+                <h3>Vendas Online</h3>
+                <p>Venda produtos físicos ou digitais em marketplaces (Mercado Livre, Shopee) ou crie sua própria loja virtual.</p>
+                <a href="#" class="btn-secundario">Saiba Mais</a>
+            </div>
+            <div class="opcao-card">
+                <i class="fas fa-laptop-code"></i>
+                <h3>Freelancer em Tecnologia</h3>
+                <p>Ofereça serviços de desenvolvimento web, design gráfico, marketing digital ou suporte técnico para empresas e pessoas físicas.</p>
+                <a href="#" class="btn-secundario">Saiba Mais</a>
+            </div>
+            <div class="opcao-card">
+                <i class="fas fa-poll"></i>
+                <h3>Pesquisas e Testes</h3>
+                <p>Participe de pesquisas de mercado pagas ou teste sites/aplicativos. É uma forma simples de ganhar dinheiro extra no tempo livre.</p>
+                <a href="#" class="btn-secundario">Saiba Mais</a>
+            </div>
+            <div class="opcao-card">
+                <i class="fas fa-handshake-alt"></i>
+                <h3>Marketing de Afiliados</h3>
+                <p>Indique produtos ou serviços de outras marcas e ganhe comissão por cada venda feita através do seu link de indicação.</p>
+                <a href="#" class="btn-secundario">Saiba Mais</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Depoimentos -->
+    <section class="depoimentos" id="depoimentos">
+        <h2>O Que Nossos Usuários Dizem</h2>
+        <div class="depoimentos-container">
+            <div class="depoimento-card">
+                <p>"Comecei a trabalhar com redação de artigos após ver as dicas do site. Hoje, ganho R$ 1.500 por mês extra, trabalhando apenas 4 horas por dia!"</p>
+                <span>- Ana Clara, 28 anos</span>
+                <i class="fas fa-quote-right"></i>
+            </div>
+            <div class="depoimento-card">
+                <p>"O marketing de afiliados mudou minha vida. Em 6 meses, consegui deixar meu emprego fixo e viver apenas dos resultados das indicações que faço no meu blog."</p>
+                <span>- João Pedro, 32 anos</span>
+                <i class="fas fa-quote-right"></i>
+            </div>
+            <div class="depoimento-card">
+                <p>"Sem experiência em tecnologia, comecei a fazer pesquisas pagas. Agora, junto com vendas no Mercado Livre, consigo pagar minhas contas extras sem dificuldades."</p>
+                <span>- Mariana Silva, 25 anos</span>
+                <i class="fas fa-quote-right"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Cadastro Parceria -->
+    <section class="cadastro" id="cadastro">
+        <h2>Receba Dicas Exclusivas e Oportunidades</h2>
+        <p>Cadastre-se para receber materiais gratuitos, guias passo a passo e convites para parcerias remuneradas selecionadas pela nossa equipe.</p>
+        <form>
+            <input type="text" placeholder="Seu Nome" required>
+            <input type="email" placeholder="Seu Melhor E-mail" required>
+            <input type="tel" placeholder="Seu WhatsApp (opcional)" >
+            <input type="submit" value="Quero Receber Vantagens" class="btn-form">
+        </form>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 GanheDinheiroHoje - Todos os direitos reservados</p>
+        <p>Somos contra esquemas fraudulentos. Todas as opções apresentadas são legais e testadas. <a href="#">Ver Termos de Uso</a></p>
+        <div class="redes-sociais">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa
